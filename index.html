@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="2026 Current Affairs Quiz.com - Current Affairs, Tamil, and General Awareness interactive quiz and revision portal." />
+  <meta name="keywords" content="2026 current affairs quiz, 2026 current affairs quiz.com, current affairs 2026, tamil quiz, general awareness" />
+  <meta property="og:title" content="2026 current affairs quiz.com" />
+  <meta property="og:description" content="2026 Current Affairs Quiz.com - Current Affairs, Tamil & General Awareness." />
+  <meta property="og:type" content="website" />
+  <title>2026 current affairs quiz.com</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #0b1120; color: #f8fafc; min-height: 100vh; }
+
+    /* TOP HEADER */
+    .topbar { position: sticky; top: 0; z-index: 30; background: #10192d; border-bottom: 1px solid #24324d; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .menu-btn { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 8px 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .topbar h1 { margin: 0; font-size: 17px; color: #38bdf8; }
+    .topbar p { margin: 2px 0 0; font-size: 11px; color: #94a3b8; }
+    .btn-logoff { background: #ef4444; color: #fff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    /* SIDEBAR MENU + OVERLAY */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 45; display: none; }
+    .drawer-backdrop.open { display: block; }
+
+    .sidebar { position: fixed; top: 0; left: -290px; width: 280px; height: 100vh; background: #111a2e; border-right: 1px solid #263654; z-index: 50; padding: 16px 12px; overflow-y: auto; transition: left 0.22s ease; }
+    .sidebar.open { left: 0; }
+    .side-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #263654; }
+    .side-head h2 { margin: 0; font-size: 15px; color: #38bdf8; }
+    .close-side { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 8px; padding: 5px 9px; cursor: pointer; font-size: 13px; }
+    .side-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b; padding: 10px 8px 5px; letter-spacing: 0.4px; }
+    .side-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: transparent; color: #e2e8f0; border: 1px solid transparent; padding: 10px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; margin-bottom: 4px; }
+    .side-item:hover { background: #1a2640; border-color: #2c3e63; }
+    .side-item.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; }
+    .side-pill { font-size: 10px; background: rgba(15,23,42,0.55); padding: 2px 7px; border-radius: 999px; color: #bae6fd; }
+
+    /* MAIN PAGE CONTAINER */
+    .main-container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card { background: #131c31; border: 1px solid #24324d; border-radius: 15px; padding: 15px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
+    select, input[type="text"], input[type="tel"], input[type="password"], input[type="number"], textarea { width: 100%; background: #0d1526; color: #f8fafc; border: 1px solid #334155; padding: 11px 12px; border-radius: 10px; font-size: 14px; outline: none; }
+    select:focus, input:focus, textarea:focus { border-color: #38bdf8; }
+
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 42px; }
+    .eye-btn { position: absolute; right: 10px; background: none; border: none; color: #94a3b8; font-size: 18px; cursor: pointer; padding: 4px; }
+
+    .role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .role-btn { background: #0d1526; color: #cbd5e1; border: 1px solid #334155; padding: 10px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .role-btn.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
+    .role-btn.admin-tab.active { background: #059669; color: #fff; border-color: #10b981; }
+
+    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; color: #cbd5e1; }
+    .check-row input[type="checkbox"] { width: auto; accent-color: #2563eb; cursor: pointer; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge { background: #1a253d; border: 1px solid #334155; padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #e2e8f0; }
+    .badge.admin { background: rgba(16,185,129,0.16); border-color: #10b981; color: #34d399; }
+    .badge.views { background: rgba(56,189,248,0.16); border-color: #38bdf8; color: #7dd3fc; }
+    .badge.upi { background: rgba(250,204,21,0.16); border-color: #facc15; color: #fde047; }
+
+    .q-title { font-size: 17px; font-weight: 700; line-height: 1.5; margin: 10px 0 14px; color: #ffffff; }
+    .opt-btn { display: flex; align-items: center; gap: 12px; width: 100%; background: #0d1526; border: 1px solid #334155; color: #f1f5f9; padding: 12px 14px; border-radius: 12px; margin-bottom: 10px; cursor: pointer; text-align: left; font-size: 15px; }
+    .opt-key { width: 28px; height: 28px; border-radius: 50%; background: #1e293b; border: 1px solid #475569; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #94a3b8; flex-shrink: 0; }
+    .opt-btn.correct { background: rgba(16,185,129,0.2); border-color: #10b981; }
+    .opt-btn.correct .opt-key { background: #10b981; color: #fff; border-color: #10b981; }
+    .opt-btn.wrong { background: rgba(239,68,68,0.2); border-color: #ef4444; }
+    .opt-btn.wrong .opt-key { background: #ef4444; color: #fff; border-color: #ef4444; }
+
+    .nav-btns { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .btn-primary { flex: 1; background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { flex: 1; background: #0d1526; color: #cbd5e1; border: 1px solid #334155; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-edit { background: #f59e0b; color: #0f172a; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-save { background: #10b981; color: #06281e; border: none; padding: 10px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+    .q-row { padding: 11px 0; border-bottom: 1px solid #24324d; }
+    .q-row-text { font-size: 13px; line-height: 1.5; }
+    .ans-text { color: #34d399; font-size: 12px; margin-top: 4px; display: block; }
+
+    .separate-edit-bar { background: #1a253d; border: 1px solid #f59e0b; border-radius: 13px; padding: 12px; margin-bottom: 12px; }
+    .separate-edit-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    .stat-box { background: #0d1526; border: 1px solid #2c3d5e; border-radius: 11px; padding: 12px; margin-bottom: 10px; }
+    .stat-num { font-size: 20px; font-weight: 800; color: #38bdf8; margin-top: 4px; }
+    .upi-saved-val { font-size: 15px; font-weight: 700; color: #fde047; word-break: break-all; margin-top: 4px; }
+    .link-preview { font-size: 12px; color: #7dd3fc; background: #091020; border: 1px dashed #38bdf8; border-radius: 9px; padding: 9px 10px; word-break: break-all; margin-bottom: 10px; }
+    .guide-box { background: #091224; border: 1px solid #1e3a5f; border-radius: 11px; padding: 11px; font-size: 12px; color: #cbd5e1; line-height: 1.65; margin-top: 10px; }
+
+    .alert { padding: 9px 12px; border-radius: 9px; font-size: 12px; margin-bottom: 10px; display: none; }
+    .alert.err { display: block; background: rgba(239,68,68,0.16); border: 1px solid #ef4444; color: #fca5a5; }
+    .alert.ok { display: block; background: rgba(16,185,129,0.16); border: 1px solid #10b981; color: #6ee7b7; }
+    .hidden { display: none !important; }
+  
+    .q-top-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .q-tab-btn { background: #0d1526; color: #cbd5e1; border: 1px solid #334155; padding: 10px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; }
+    .q-tab-btn.active { background: #2563eb; color: #ffffff; border-color: #38bdf8; }
+    .q-tab-btn.ans-tab.active { background: #059669; color: #ffffff; border-color: #34d399; }
+    .q-tab-btn.high-tab.active { background: #d97706; color: #ffffff; border-color: #fbbf24; }
+    .high-score-banner { background: rgba(250,204,21,0.12); border: 1px solid #facc15; border-radius: 10px; padding: 9px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #fde047; font-weight: 700; }
+
+  </style>
+</head>
+<body>
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn hidden" id="menuToggleBtn" onclick="toggleSidebar()">☰ Menu</button>
+      <div>
+        <h1>📁 2026 current affairs quiz.com</h1>
+        <p id="headerSub">Permanent Saved ID, Password & UPI • No Re-Entry Needed</p>
+      </div>
+    </div>
+    <button type="button" class="btn-logoff hidden" id="logOffBtn" onclick="logOff()">🚪 Log Off</button>
+  </div>
+
+  <!-- SIDEBAR BACKDROP & MENU -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebarMenu">
+    <div class="side-head">
+      <h2>📌 Side Menu</h2>
+      <button type="button" class="close-side" onclick="closeSidebar()">✕</button>
+    </div>
+
+    <div class="side-group-title">Subjects</div>
+    <button type="button" class="side-item active" id="navSubjectCurrentAffairs" onclick="selectSubject('current_affairs')">
+      <span>📰 Current Affairs</span>
+      <span class="side-pill" id="pillCA">0</span>
+    </button>
+    <button type="button" class="side-item" id="navSubjectTamil" onclick="selectSubject('tamil')">
+      <span>📚 Tamil</span>
+      <span class="side-pill" id="pillTamil">0</span>
+    </button>
+    <button type="button" class="side-item" id="navSubjectGA" onclick="selectSubject('general_awareness')">
+      <span>🌍 General Awareness</span>
+      <span class="side-pill" id="pillGA">0</span>
+    </button>
+
+    <div class="side-group-title">Account & Info</div>
+    <button type="button" class="side-item" id="navIdPassword" onclick="openSidePanel('id_password')">
+      <span>🔐 ID & Password</span>
+      <span class="side-pill">Student/Admin</span>
+    </button>
+    <button type="button" class="side-item" id="navUpiId" onclick="openSidePanel('upi_id')">
+      <span>💳 UPI ID</span>
+      <span class="side-pill">Pay ID</span>
+    </button>
+    <button type="button" class="side-item" id="navTotalPay" onclick="openSidePanel('total_pay')">
+      <span>💰 Total Pay Amount</span>
+      <span class="side-pill" id="pillPayAmt">₹0</span>
+    </button>
+    <button type="button" class="side-item" id="navViewsMembers" onclick="openSidePanel('views_members')">
+      <span>👁️ Total Views / Members</span>
+      <span class="side-pill" id="pillViews">0</span>
+    </button>
+    <button type="button" class="side-item" id="navShare" onclick="openSidePanel('share')">
+      <span>🔗 Share</span>
+      <span class="side-pill">Live Link</span>
+    </button>
+
+    <div class="side-group-title" id="sideAdminGroupTitle">Admin Tools</div>
+    <button type="button" class="side-item hidden" id="navEditing" onclick="openSidePanel('editing')">
+      <span>✏️ Editing</span>
+      <span class="side-pill">Edit/Add</span>
+    </button>
+  </aside>
+
+  <div class="main-container">
+    <!-- SCREEN 1: SIDE-BY-SIDE STUDENT ID & ADMIN ID + AUTO-FILLED SAVED CREDS -->
+    <div id="loginScreen" class="card">
+      <h3 style="margin:0 0 8px;font-size:16px;color:#38bdf8;">🔐 Student ID & Admin ID</h3>
+      <p style="font-size:12px;color:#94a3b8;margin:0 0 12px;">
+        Oru murai set pannina <strong>ID, Password & UPI ID</strong> permanent-a save aagidum. Ovvoru pudhu muyerchikkum thirumba thirumba type panna vendam — saved details auto-fill aagum!
+      </p>
+
+      <!-- ROW 1: STUDENT ID vs ADMIN ID SIDE BY SIDE -->
+      <label>Select Account (Student ID / Admin ID):</label>
+      <div class="role-switch">
+        <button type="button" class="role-btn active" id="roleStudentBtn" onclick="selectAuthRole('student')">👨‍🎓 Student ID</button>
+        <button type="button" class="role-btn admin-tab" id="roleAdminBtn" onclick="selectAuthRole('admin')">👑 Admin ID</button>
+      </div>
+
+      <!-- ROW 2: CREATE / SET vs LOGIN EXISTING -->
+      <div class="role-switch">
+        <button type="button" class="role-btn active" id="modeCreateBtn" onclick="switchAuthMode('create')">✨ Create / Set New</button>
+        <button type="button" class="role-btn" id="modeLoginBtn" onclick="switchAuthMode('login')">🔑 Login Existing</button>
+      </div>
+
+      <div id="loginAlert" class="alert"></div>
+
+      <label id="authIdLabel">Create / Set Student ID:</label>
+      <input type="text" id="authIdInput" placeholder="Eg: 9876543210 or student2026" style="margin-bottom:10px;" />
+
+      <label id="authPassLabel">Create / Set Student Password:</label>
+      <div class="pass-wrap" style="margin-bottom:10px;">
+        <input type="password" id="authPassInput" placeholder="Ungal password type pannunga" />
+        <button type="button" class="eye-btn" id="eyeAuthBtn" onclick="toggleCustomEye('authPassInput', 'eyeAuthBtn')" title="Show/Hide Password">👁️</button>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="rememberCredsCheck" checked />
+        <span>ID & Password rendume permanent-a save pannikku (Auto-fill)</span>
+      </label>
+
+      <button type="button" class="btn-primary" id="authSubmitBtn" style="width:100%;" onclick="handleAuthSubmit()">✅ Create / Set Student ID & Open Quiz</button>
+
+      <div id="savedAccountsListBox" class="guide-box" style="margin-top:12px;">
+        <strong>Saved Student & Admin IDs (Tap to fill):</strong>
+        <div id="savedAccountsChips" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">No saved accounts yet. Create one above!</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: MAIN QUIZ & SUBJECT PORTAL -->
+    <div id="appScreen" class="hidden">
+      <div class="badges">
+        <span class="badge views" id="viewsBadge">👁️ Total Views/Members: 0</span>
+        <span class="badge" id="subjectBadge">📰 Current Affairs</span>
+        <span class="badge" id="scoreBadge">Score: 0</span>
+        <span class="badge upi" id="upiTopBadge">💳 UPI: Not Saved</span>
+        <span class="badge admin hidden" id="adminBadge">👑 Admin</span>
+      </div>
+
+      <!-- MONTH SELECTOR FOR ACTIVE SUBJECT -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <label style="margin:0;" id="monthLabel">2026 மாதத்தைத் தேர்ந்தெடுக்கவும்:</label>
+          <button type="button" class="btn-secondary" style="flex:0 0 auto;padding:6px 10px;font-size:12px;" onclick="toggleSidebar()">☰ Side Menu</button>
+        </div>
+        <select id="monthSelect" onchange="onMonthChange()"></select>
+      </div>
+
+      <!-- 1000+ QUESTIONS PAYWALL FOR STUDENTS -->
+      <div id="paywallCard" class="card hidden" style="border-color:#facc15;">
+        <h3 style="margin:0 0 8px;font-size:16px;color:#fde047;">🔒 1000+ Questions One-Time Charge</h3>
+        <p style="font-size:13px;color:#e2e8f0;line-height:1.5;margin:0 0 10px;">
+          1000-kkum mel kelvigal serkkappattullathu. Thodarnthu paarkka one-time charge <strong id="paywallAmountText">₹10</strong> seluthavum.
+        </p>
+        <div class="stat-box" style="border-color:#facc15;">
+          <div style="font-size:12px;color:#94a3b8;">Pay to UPI ID:</div>
+          <div class="upi-saved-val" id="paywallUpiText" style="margin-bottom:10px;">Admin UPI ID</div>
+          <div id="payAlert" class="alert"></div>
+          <label>UTR / Transaction Ref ID enter panni Unlock pannunga:</label>
+          <input type="text" id="utrInput" placeholder="UTR / Ref ID" style="margin-bottom:10px;" />
+          <button type="button" class="btn-save" style="width:100%;" onclick="unlockStudentAccess()">✅ Verify & Unlock</button>
+        </div>
+      </div>
+
+      <!-- UNLOCKED QUIZ + CLEAN QUESTION LIST -->
+      <div id="unlockedContentArea">
+        <!-- QUESTION KU MELA: QUIZ விளையாடு | பதில் பார் | HIGH MARKS -->
+        <div class="q-top-tabs">
+          <button type="button" class="q-tab-btn active" id="tabPlayQuizBtn" onclick="switchStudyMode('quiz')">🎮 Quiz விளையாடு</button>
+          <button type="button" class="q-tab-btn ans-tab" id="tabViewAnsBtn" onclick="switchStudyMode('answers')">👁️ பதில் பார்</button>
+          <button type="button" class="q-tab-btn high-tab" id="tabHighMarksBtn" onclick="switchStudyMode('highmarks')">🏆 High Marks (<span id="topHighMarkVal">0/0</span>)</button>
+        </div>
+
+        <!-- MODE 1: QUIZ விளையாடு -->
+        <div id="quizPlayCard" class="card">
+          <div class="high-score-banner">
+            <span>🏆 High Marks: <strong id="bannerHighMark">0 / 0</strong></span>
+            <span>Score: <strong id="bannerCurrScore">0 / 0</strong></span>
+          </div>
+          <div id="qProgress" style="font-size:12px;color:#94a3b8;">Question 1 / 1</div>
+          <div class="q-title" id="quizQuestionText"></div>
+          <div id="quizOptionsBox"></div>
+          <div class="nav-btns">
+            <button type="button" class="btn-secondary" onclick="prevQuestion()">⬅️ Prev</button>
+            <button type="button" class="btn-primary" onclick="nextQuestion()">Next ➡️</button>
+          </div>
+        </div>
+
+        <!-- MODE 2: பதில் பார் -->
+        <div id="viewAnswersCard" class="card hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+            <h3 style="margin:0;font-size:15px;color:#34d399;" id="listTitle">👁️ பதில் பார் (Questions & Answers)</h3>
+            <button type="button" class="btn-primary" style="flex:0 0 auto;padding:6px 12px;font-size:12px;" onclick="switchStudyMode('quiz')">🎮 Quiz விளையாடு</button>
+          </div>
+          <div id="questionsListBox"></div>
+        </div>
+
+        <!-- MODE 3: HIGH MARKS -->
+        <div id="highMarksCard" class="card hidden" style="border-color:#facc15;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <h3 style="margin:0;font-size:16px;color:#fde047;">🏆 High Marks Scoreboard</h3>
+            <button type="button" class="btn-primary" style="flex:0 0 auto;padding:6px 12px;font-size:12px;" onclick="switchStudyMode('quiz')">🎮 Quiz விளையாடு</button>
+          </div>
+          <div class="stat-box" style="border-color:#facc15;">
+            <div style="font-size:12px;color:#94a3b8;">Current Month High Marks:</div>
+            <div class="stat-num" style="color:#fde047;" id="monthHighMarkDetail">0 / 0</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-size:12px;color:#94a3b8;margin-bottom:6px;">All Months High Marks:</div>
+            <div id="allMonthsHighMarksList" style="font-size:13px;line-height:1.8;color:#e2e8f0;"></div>
+          </div>
+          <button type="button" class="btn-secondary" style="width:100%;" onclick="resetCurrentHighMark()">🔄 Reset Current Month Score & High Mark</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE MENU PANELS -->
+    <!-- PANEL A: STUDENT ID & ADMIN ID (CREATE / SET) -->
+    <div id="panelIdPassword" class="card hidden" style="border-color:#38bdf8;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:16px;color:#38bdf8;">🔐 Student ID & Admin ID</h3>
+        <button type="button" class="btn-secondary" style="flex:0 0 auto;padding:7px 12px;font-size:12px;" onclick="backToMainApp()">⬅️ Back to Quiz</button>
+      </div>
+
+      <div class="stat-box">
+        <div style="font-size:12px;color:#94a3b8;">Current Active Account:</div>
+        <div class="upi-saved-val" id="activeIdDisplay">-</div>
+      </div>
+
+      <div class="stat-box" style="border-color:#38bdf8;">
+        <h4 style="margin:0 0 8px;font-size:14px;color:#38bdf8;">✨ Set / Change Student ID or Admin ID</h4>
+        <div id="setIdPassAlert" class="alert"></div>
+
+        <label>Select Account Type (Student ID / Admin ID):</label>
+        <div class="role-switch" style="margin-bottom:8px;">
+          <button type="button" class="role-btn active" id="panelRoleStudentBtn" onclick="selectPanelRole('student')">👨‍🎓 Student ID</button>
+          <button type="button" class="role-btn admin-tab" id="panelRoleAdminBtn" onclick="selectPanelRole('admin')">👑 Admin ID</button>
+        </div>
+
+        <label id="panelNewIdLabel">New Student ID:</label>
+        <input type="text" id="setNewIdInput" placeholder="Eg: 9876543210 or custom_id" style="margin-bottom:8px;" />
+
+        <label id="panelNewPassLabel">New Student Password:</label>
+        <div class="pass-wrap" style="margin-bottom:10px;">
+          <input type="password" id="setNewPassInput" placeholder="New password type pannunga" />
+          <button type="button" class="eye-btn" id="eyeSetNewPassBtn" onclick="toggleCustomEye('setNewPassInput', 'eyeSetNewPassBtn')">👁️</button>
+        </div>
+
+        <button type="button" class="btn-primary" style="width:100%;" onclick="createOrUpdateIdAndPassword()">💾 Save New ID & Password</button>
+      </div>
+
+      <div class="stat-box">
+        <div style="font-size:12px;color:#94a3b8;">Saved ID & Password Preview:</div>
+        <div class="upi-saved-val" id="savedIdDisplay">Not Saved</div>
+        <div class="pass-wrap" style="margin-top:6px;">
+          <input type="password" id="savedPassDisplayInput" readonly />
+          <button type="button" class="eye-btn" id="eyeSavedPassBtn" onclick="toggleCustomEye('savedPassDisplayInput', 'eyeSavedPassBtn')">👁️</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-secondary" style="width:100%;" onclick="clearSavedCreds()">🗑️ Clear Saved ID & Password</button>
+    </div>
+
+    <!-- PANEL B: UPI ID -->
+    <div id="panelUpiId" class="card hidden" style="border-color:#facc15;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:16px;color:#fde047;">💳 UPI ID</h3>
+        <button type="button" class="btn-secondary" style="flex:0 0 auto;padding:7px 12px;font-size:12px;" onclick="backToMainApp()">⬅️ Back to Quiz</button>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:12px;color:#94a3b8;">Permanently Saved UPI ID:</div>
+        <div class="upi-saved-val" id="panelUpiValue">Not Saved</div>
+      </div>
+      <div id="adminUpiEditBox" class="hidden">
+        <div id="upiAlert" class="alert"></div>
+        <label>Set / Change UPI ID (Once saved, auto-fills always):</label>
+        <input type="text" id="adminUpiInput" placeholder="yourname@okaxis" style="margin-bottom:10px;" />
+        <button type="button" class="btn-save" style="width:100%;" onclick="saveUpiOnly()">💾 Save UPI ID</button>
+      </div>
+    </div>
+
+    <!-- PANEL C: TOTAL PAY AMOUNT -->
+    <div id="panelTotalPay" class="card hidden" style="border-color:#10b981;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:16px;color:#34d399;">💰 Total Pay Amount</h3>
+        <button type="button" class="btn-secondary" style="flex:0 0 auto;padding:7px 12px;font-size:12px;" onclick="backToMainApp()">⬅️ Back to Quiz</button>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:12px;color:#94a3b8;">Total Collected Pay Amount (1000+ Unlock):</div>
+        <div class="stat-num" id="totalPayCollectedText">₹0</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:12px;color:#94a3b8;">Per-Student Charge Rate (₹10 - ₹50):</div>
+        <div class="stat-num" id="chargeRateText">₹10</div>
+      </div>
+      <div id="adminChargeEditBox" class="hidden">
+        <div id="chargeAlert" class="alert"></div>
+        <label>Set One-Time Charge (₹10 - ₹50, min ₹10):</label>
+        <input type="number" id="chargeAmountInput" min="10" max="50" value="10" style="margin-bottom:10px;" />
+        <button type="button" class="btn-save" style="width:100%;" onclick="saveChargeOnly()">💾 Save Charge Amount</button>
+      </div>
+    </div>
+
+    <!-- PANEL D: TOTAL VIEWS OR MEMBERS -->
+    <div id="panelViewsMembers" class="card hidden" style="border-color:#38bdf8;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:16px;color:#38bdf8;">👁️ Total Views / Members</h3>
+        <button type="button" class="btn-secondary" style="flex:0 0 auto;padding:7px 12px;font-size:12px;" onclick="backToMainApp()">⬅️ Back to Quiz</button>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:12px;color:#94a3b8;">Total Student Views / Members (Admin views excluded):</div>
+        <div class="stat-num" id="panelViewsCountText">0</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:12px;color:#94a3b8;">Paid Members Count:</div>
+        <div class="stat-num" id="panelPaidMembersText">0</div>
+      </div>
+    </div>
+
+    <!-- PANEL E: SHARE & LIVE LINK SETUP -->
+    <div id="panelShare" class="card hidden" style="border-color:#38bdf8;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:16px;color:#38bdf8;">🔗 Share & Live Link</h3>
+        <button type="button" class="btn-secondary" style="flex:0 0 auto;padding:7px 12px;font-size:12px;" onclick="backToMainApp()">⬅️ Back to Quiz</button>
+      </div>
+
+      <div id="shareAlert" class="alert"></div>
+      <label>Current Link / Live Website URL:</label>
+      <div class="link-preview" id="shareLinkPreview">-</div>
+
+      <div class="nav-btns" style="margin-top:0;margin-bottom:12px;">
+        <button type="button" class="btn-primary" onclick="shareCurrentPage()">📤 Share Link</button>
+        <button type="button" class="btn-secondary" onclick="copyShareLink()">📋 Copy Link</button>
+      </div>
+
+      <div class="stat-box" style="border-color:#38bdf8;">
+        <label>Set Your Custom Live Link (GitHub Pages / Cloudflare / Vercel / Custom Domain):</label>
+        <input type="text" id="customLiveUrlInput" placeholder="https://2026currentaffairsquiz.github.io/quiz/" style="margin-bottom:8px;" />
+        <button type="button" class="btn-save" style="width:100%;" onclick="saveCustomLiveUrl()">💾 Save Live Share Link</button>
+      </div>
+
+      <div class="guide-box">
+        <strong>Netlify illama Free Live Link Edukkum Easy Vali (GitHub Pages - 2 Mins):</strong><br/>
+        1. <strong>github.com</strong> la free account open panni <code>2026-current-affairs-quiz</code> nu pudhu repository create pannunga.<br/>
+        2. Naan kudukira <strong><code>index.html</code></strong> file-ai athula upload panni Commit pannunga.<br/>
+        3. Repository <strong>Settings → Pages</strong> poi Branch <code>main</code> select panni Save pannunga.<br/>
+        4. Udane <code>https://ungalperu.github.io/2026-current-affairs-quiz/</code> nu permanent link kidaikkum — yaaru click pannalum Chrome / Google-la namma page open aagum!
+      </div>
+    </div>
+
+    <!-- PANEL F: DEDICATED EDITING SECTION (ADMIN ONLY) -->
+    <div id="panelEditing" class="card hidden" style="border-color:#f59e0b;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:16px;color:#fbbf24;">✏️ Editing Section (Admin Only)</h3>
+        <button type="button" class="btn-secondary" style="flex:0 0 auto;padding:7px 12px;font-size:12px;" onclick="backToMainApp()">⬅️ Back to Quiz</button>
+      </div>
+      <p style="font-size:12px;color:#94a3b8;margin:0 0 10px;">Question mela edit kaattama, inga thaniya question number select panni edit pannalam allathu pudhu question add pannalam.</p>
+
+      <div class="separate-edit-bar">
+        <label>Select Subject & Month to Edit:</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <select id="editSubjectSelect" onchange="syncEditSelectors()">
+            <option value="current_affairs">Current Affairs</option>
+            <option value="tamil">Tamil</option>
+            <option value="general_awareness">General Awareness</option>
+          </select>
+          <select id="editMonthSelect" onchange="refreshEditQuestionDropdown()"></select>
+        </div>
+
+        <label>Select Question to Edit:</label>
+        <div class="separate-edit-row" style="margin-bottom:10px;">
+          <select id="editQuestionSelect" style="flex:1;"></select>
+          <button type="button" class="btn-edit" onclick="loadQuestionIntoEditor()">✏️ Load to Edit</button>
+        </div>
+
+        <div id="editAlert" class="alert"></div>
+        <label>Question Text:</label>
+        <textarea id="editQText" rows="2" placeholder="Select a question and click Load to Edit" style="margin-bottom:8px;"></textarea>
+        <input type="text" id="editOpt0" placeholder="Option 1" style="margin-bottom:6px;" />
+        <input type="text" id="editOpt1" placeholder="Option 2" style="margin-bottom:6px;" />
+        <input type="text" id="editOpt2" placeholder="Option 3" style="margin-bottom:6px;" />
+        <input type="text" id="editOpt3" placeholder="Option 4" style="margin-bottom:8px;" />
+        <label>Correct Answer:</label>
+        <select id="editAnsSelect" style="margin-bottom:10px;">
+          <option value="0">Option 1</option>
+          <option value="1">Option 2</option>
+          <option value="2">Option 3</option>
+          <option value="3">Option 4</option>
+        </select>
+        <button type="button" class="btn-save" style="width:100%;" onclick="saveEditedQuestion()">💾 Save Edited Question</button>
+      </div>
+
+      <div class="card" style="background:#1a253d;margin-bottom:0;">
+        <h4 style="margin:0 0 8px;font-size:14px;color:#38bdf8;">➕ Add New Unique Question</h4>
+        <div id="addAlert" class="alert"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div>
+            <label>Subject:</label>
+            <select id="addSubjectSelect" onchange="syncAddMonthDropdown()">
+              <option value="current_affairs">Current Affairs</option>
+              <option value="tamil">Tamil</option>
+              <option value="general_awareness">General Awareness</option>
+            </select>
+          </div>
+          <div>
+            <label>Month:</label>
+            <select id="addMonthSelect"></select>
+          </div>
+        </div>
+        <textarea id="addQText" rows="2" placeholder="New question..." style="margin-bottom:8px;"></textarea>
+        <input type="text" id="addOpt0" placeholder="Option 1" style="margin-bottom:6px;" />
+        <input type="text" id="addOpt1" placeholder="Option 2" style="margin-bottom:6px;" />
+        <input type="text" id="addOpt2" placeholder="Option 3" style="margin-bottom:6px;" />
+        <input type="text" id="addOpt3" placeholder="Option 4" style="margin-bottom:8px;" />
+        <select id="addAnsSelect" style="margin-bottom:10px;">
+          <option value="0">Option 1</option>
+          <option value="1">Option 2</option>
+          <option value="2">Option 3</option>
+          <option value="3">Option 4</option>
+        </select>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="addUniqueQuestion()">💾 Save Unique Question</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_SUBJECTS_DATA = {
+  "current_affairs": {
+    "January 2026": [
+      {
+        "q": "DRDO foundation day is observed on ? / DRDO நிறுவன தினம் எப்போது கடைபிடிக்கப்படுகிறது ?",
+        "options": [
+          "January 1",
+          "January 2",
+          "January 3",
+          "January 4"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Global Family day is observed on ? / உலக குடும்ப தினம் எப்போது கடைபிடிக்கப்படுகிறது ?",
+        "options": [
+          "January 1",
+          "January 2",
+          "January 3",
+          "January 4"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Who is the highest wicket taker in Women T20Is ? / பெண்கள் டி20 போட்டிகளில் அதிக விக்கெட்டுகளை வீழ்த்தியவர் யார் ?",
+        "options": [
+          "Smriti Mandanna / ஸ்மிருதி மந்தனா",
+          "Jhulan Goswami / ஜூலன் கோஸ்வாமி",
+          "Deepti Sharma / தீப்தி ஷர்மா",
+          "Radha Yadav / ராதா யாதவ்"
+        ],
+        "ans": 2
+      },
+      {
+        "q": "What is \"Pralay\" recently seen in news ? / சமீபத்தில் செய்திகளில் காணப்பட்ட \"பிரலே\" என்றால் என்ன ?",
+        "options": [
+          "Missile / ஏவுகணை",
+          "Rocket / ராக்கெட்",
+          "Gun / துப்பாக்கி",
+          "Bomb / வெடிகுண்டு"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Which country launched \"Justice Mission 2025\" ? / \"ஜஸ்டிஸ் மிஷன் 2025\" ஐ தொடங்கிய நாடு எது ?",
+        "options": [
+          "India / இந்தியா",
+          "China / சீனா",
+          "USA / அமெரிக்கா",
+          "Russia / ரஷ்யா"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "Where will the Indian AI Research organisation be established ? / இந்திய AI ஆராய்ச்சி அமைப்பு எங்கு நிறுவப்பட உள்ளது ?",
+        "options": [
+          "Tamil Nadu / தமிழ்நாடு",
+          "Kerala / கேரளா",
+          "Maharashtra / மகாராஷ்டிரா",
+          "Gujarat / குஜராத்"
+        ],
+        "ans": 3
+      },
+      {
+        "q": "Who is appointed as the Secretary of TNPSC ? / TNPSC செயலாளராக நியமிக்கப்பட்டவர் யார் ?",
+        "options": [
+          "TV Somanathan / டி.வி.சோமநாதன்",
+          "Govind Mohan / கோவிந்த் மோகன்",
+          "Muruganandam / முருகானந்தம்",
+          "Banoth Mrugender Lal / பனோத் முருகேந்தர் லால்"
+        ],
+        "ans": 3
+      },
+      {
+        "q": "ஆதிச்சநல்லூர் அகழ்வாராய்ச்சியில் என்ன கண்டெடுக்கப்பட்டது?",
+        "options": [
+          "2500 ஆண்டுகள் பழமையான முழு எலும்புக்கூடு",
+          "கற்கால கருவிகள்",
+          "பழங்கால நாணயங்கள்",
+          "செப்புத் தகடுகள்"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "கீழடி அகழ்வாராய்ச்சியின் எத்தனையாவது கட்டம் தொடங்கியது?",
+        "options": [
+          "10-ம் கட்டம்",
+          "11-ம் கட்டம்",
+          "12-ம் கட்டம்",
+          "9-ம் கட்டம்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "பள்ளிகளில் காலை உணவுத் திட்டம் எந்த வகுப்புகளுக்கு விரிவுபடுத்தப்பட்டது?",
+        "options": [
+          "1 முதல் 5-ம் வகுப்பு வரை",
+          "6 முதல் 8-ம் வகுப்பு வரை",
+          "9 முதல் 10-ம் வகுப்பு வரை",
+          "11 மற்றும் 12-ம் வகுப்பு"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "தேசிய கல்வி கொள்கை 2020-ன் கீழ் பொதுத் தேர்வுகளில் என்ன சீர்திருத்தம்?",
+        "options": [
+          "வருடத்தில் ஒருமுறை தேர்வு",
+          "வருடத்தில் இருமுறை தேர்வு",
+          "மாதந்தோறும் தேர்வு",
+          "ஆன்லைன் தேர்வு மட்டும்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "இந்தியாவில் எத்தனை ஸ்மார்ட் சிட்டி திட்டங்கள் நிறைவடைந்தன?",
+        "options": [
+          "50 ஸ்மார்ட் சிட்டிகள்",
+          "75 ஸ்மார்ட் சிட்டிகள்",
+          "100 ஸ்மார்ட் சிட்டிகள்",
+          "120 ஸ்மார்ட் சிட்டிகள்"
+        ],
+        "ans": 2
+      },
+      {
+        "q": "'பிரதான் மந்திரி கௌசல் விகாஸ் யோஜனா 5.0' எதற்கு பயிற்சி அளிக்கிறது?",
+        "options": [
+          "விவசாயம்",
+          "செயற்கை நுண்ணறிவு (AI)",
+          "கைத்தறி",
+          "மீன்பிடி"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "ஐநா பருவநிலை மாற்ற மாநாடு (COP30) எங்கு நடைபெற்றது?",
+        "options": [
+          "இந்தியா",
+          "பிரேசில்",
+          "ஜெர்மனி",
+          "ஜப்பான்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "'ஆரரகிகிஸ்-4' விண்வெளித் திட்டத்தின் நோக்கம் என்ன?",
+        "options": [
+          "நிலவில் மனிதர்கள் நீண்ட காலம் தங்குதல்",
+          "செவ்வாய் கிரக ஆய்வு",
+          "சூரிய ஆய்வு",
+          "சனி கிரக ஆய்வு"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "'சந்திரயான்-5' திட்டம் எதனை உறுதிப்படுத்தியது?",
+        "options": [
+          "நிலவின் வட துருவத்தில் பனி",
+          "நிலவின் தென் துருவத்தில் தண்ணீர் மற்றும் கனிம வளங்கள்",
+          "நிலவின் வளிமண்டலம்",
+          "நிலவின் காந்தப்புலம்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "பத்மபாணி விருது 2026 விருதைப் பெற்றவர் யார்?",
+        "options": [
+          "இசையமைப்பாளர் இளையராஜா",
+          "ஏ.ஆர். ரகுமான்",
+          "எஸ்.பி. பாலசுப்பிரமணியம்",
+          "வைரமுத்து"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "பொறுப்புள்ள நாடுகள் குறியீடு 2026 இல் இந்தியாவின் இடம் என்ன?",
+        "options": [
+          "10-வது இடம்",
+          "16-வது இடம்",
+          "25-வது இடம்",
+          "50-வது இடம்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "STAR 3.0 மென்பொருளை அறிமுகப்படுத்தியுள்ள துறை எது?",
+        "options": [
+          "வருவாய்த்துறை",
+          "பத்திரப்பதிவுத்துறை",
+          "கல்வித்துறை",
+          "சுகாதாரத்துறை"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "கடல் நீரை நன்னீராக்கும் திட்டத்திற்கு அடிக்கல் நாட்டப்பட்ட இடம் எது?",
+        "options": [
+          "சென்னை",
+          "தமிழ்நாடு (தூத்துக்குடி)",
+          "கன்னியாகுமரி",
+          "ராமநாதபுரம்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "உலகிலேயே மிகவும் பாதுகாப்பான நகரம் எது?",
+        "options": [
+          "சிங்கப்பூர்",
+          "அபுதாபி",
+          "டோக்கியோ",
+          "லண்டன்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "2026 குடியரசு தினத்தின் கருப்பொருள் என்ன?",
+        "options": [
+          "டிஜிட்டல் இந்தியா",
+          "வந்தே மாதரம் 150 ஆண்டுகள்",
+          "தற்சார்பு இந்தியா",
+          "தூய்மை இந்தியா"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "இந்தியாவில் முதல் பசுமை நகரத்தை உருவாக்க உள்ள மாநிலம் எது?",
+        "options": [
+          "தமிழ்நாடு",
+          "மகாராஷ்டிரா",
+          "குஜராத்",
+          "கர்நாடகா"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "அனைத்து புகையிலை பொருட்களுக்கும் முழுமையாக தடை விதித்த மாநிலம் எது?",
+        "options": [
+          "கேரளா",
+          "ஒடிசா",
+          "பீகார்",
+          "ராஜஸ்தான்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "தேசிய பெண் குழந்தைகள் தினம் மற்றும் சர்வதேச கல்வி தினம் எப்போது அனுசரிக்கப்படுகிறது?",
+        "options": [
+          "ஜனவரி 12",
+          "ஜனவரி 24",
+          "ஜனவரி 25",
+          "ஜனவரி 26"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "ஜனவரி 1 2026 எந்த இரு நாடுகள் அணு உலை பட்டிகளை பரிமாறி கொண்டது?",
+        "options": [
+          "இந்தியா - சீனா",
+          "இந்தியா - பாகிஸ்தான்",
+          "இந்தியா - இலங்கை",
+          "இந்தியா - ரஷ்யா"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "2026 புத்தாண்டு முதலில் எந்த நாட்டில் தொடங்கியது?",
+        "options": [
+          "ஜப்பான்",
+          "கிரிட்டிமதி தீவில் உள்ள கிரிபட்டி நாடு",
+          "ஆஸ்திரேலியா",
+          "நியூசிலாந்து"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "இந்தியாவின் முதல் புலலட ரயில திட்டத்திற்கு நிதியுதவி செய்யும் நாடு எது?",
+        "options": [
+          "ஜப்பான்",
+          "ஜெர்மனி",
+          "பிரான்ஸ்",
+          "அமெரிக்கா"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "எங்கு நடைபெற்ற மலர கண்காட்சி இரண்டு கின்னஸ் சாதனைகளை பெற்றது?",
+        "options": [
+          "பெங்களூரு",
+          "அகமதாபாத் (குஜராத்)",
+          "சென்னை",
+          "கொல்கத்தா"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "இந்தியாவின் முதல் உள்நாட்டு வான் பாதுகாப்பு அமைப்பின் பெயர் என்ன?",
+        "options": [
+          "ஆகாஷ்",
+          "சுதர்சன சக்கரா (இது இஸ்ரோ நாட்டின் Iron dome போன்றது)",
+          "பிரித்வி",
+          "நாக்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "தமிழகத்தில் தேசிய தடுப்பூசி அட்டவணையின் கீழ் மொத்தம் எத்தனை வகையான தடுப்பூசிகள் குழந்தைகளுக்கு வழங்கப்படுகிறது?",
+        "options": [
+          "8 தடுப்பூசிகள்",
+          "11 தடுப்பூசிகள்",
+          "14 தடுப்பூசிகள்",
+          "16 தடுப்பூசிகள்"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "மத்திய அரசு எத்தனை மின்னணு பொருட்கள் உற்பத்தி திட்டங்களுக்கு ஒப்புதல் அளித்துள்ளது?",
+        "options": [
+          "15 பொருட்களுக்கு",
+          "22 பொருட்களுக்கு",
+          "30 பொருட்களுக்கு",
+          "40 பொருட்களுக்கு"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "எத்தனை ஆண்டுக்கான சந்தை அணுகல் ஆதரவு திட்டத்தை மத்திய அரசு தொடங்கியுள்ளது?",
+        "options": [
+          "3 ஆண்டுகளுக்கான",
+          "6 ஆண்டுகளுக்கான",
+          "5 ஆண்டுகளுக்கான",
+          "10 ஆண்டுகளுக்கான"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "பூமியை விட வலிமையான ஈர்ப்பு விசையை உருவாக்கக்கூடிய இயந்திரத்தை உருவாக்கி உள்ள நாடு எது?",
+        "options": [
+          "அமெரிக்கா",
+          "சீனா",
+          "ஜப்பான்",
+          "ரஷ்யா"
+        ],
+        "ans": 1
+      },
+      {
+        "q": "இந்தியாவின் 77வது குடியரசு தினம் எப்போது கொண்டாடப்பட்டது?",
+        "options": [
+          "26 ஜனவரி 2026",
+          "15 ஆகஸ்ட் 2026",
+          "24 ஜனவரி 2026",
+          "25 ஜனவரி 2026"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "உலகப் பொருளாதார மன்றத்தின் (WEF) ஆண்டு கூட்டம் 2026 எங்கு நடைபெற்றது?",
+        "options": [
+          "டாவோஸ், சுவிட்சர்லாந்து (20 - 24 ஜனவரி 2026)",
+          "ஜெனீவா, சுவிட்சர்லாந்து",
+          "பாரிஸ், பிரான்ஸ்",
+          "லண்டன், இங்கிலாந்து"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "ஜி20 உச்சி மாநாடு 2026 எங்கு நடைபெற்றுள்ளது?",
+        "options": [
+          "ஜோஹன்னஸ்பர்க், தென் ஆப்பிரிக்கா",
+          "புது டெல்லி, இந்தியா",
+          "ரியோ டி ஜெனிரோ, பிரேசில்",
+          "டோக்கியோ, ஜப்பான்"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "குடியரசு தின அணிவகுப்பு 2026-ல் முதன்மை விருந்தினர் யார்?",
+        "options": [
+          "பிரான்ஸ் ஜனாதிபதி எமானுவேல் மாக்ரோன்",
+          "அமெரிக்க அதிபர்",
+          "ரஷ்ய அதிபர்",
+          "ஜப்பான் பிரதமர்"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "இந்தியாவின் ஒன்றிய பட்ஜெட் 2026-27-ஐ தாக்கல் செய்தவர் யார்?",
+        "options": [
+          "நிர்மலா சீதாராமன் (1 பிப்ரவரி 2026)",
+          "பியூஷ் கோயல்",
+          "அமித் ஷா",
+          "எஸ். ஜெய்சங்கர்"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "இந்தியாவின் முதல் தேசிய AI மிஷன் 'IndiaAI 2.0' எப்போது தொடங்கப்பட்டது?",
+        "options": [
+          "15 ஜனவரி 2026",
+          "1 ஜனவரி 2026",
+          "26 ஜனவரி 2026",
+          "5 ஜனவரி 2026"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "NITI Aayog 10வது ஆளுநர் குழுக் கூட்டம் எப்போது நடைபெற்றது?",
+        "options": [
+          "5 ஜனவரி 2026",
+          "15 ஜனவரி 2026",
+          "20 ஜனவரி 2026",
+          "25 ஜனவரி 2026"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "சர்வதேச சுற்றுச்சூழல் கல்வி தினம் 2026 எப்போது அனுசரிக்கப்பட்டது?",
+        "options": [
+          "26 ஜனவரி 2026",
+          "24 ஜனவரி 2026",
+          "25 ஜனவரி 2026",
+          "6 ஜனவரி 2026"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "தேசிய பெண் வாக்காளர் தினம் 2026 எப்போது கடைபிடிக்கப்பட்டது?",
+        "options": [
+          "25 ஜனவரி 2026",
+          "24 ஜனவரி 2026",
+          "26 ஜனவரி 2026",
+          "9 ஜனவரி 2026"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "ISRO-வின் முதல் SSLV-D3 ஏவுதல் எப்போது நடைபெற்றது?",
+        "options": [
+          "17 ஜனவரி 2026 ஸ்ரீஹரிகோட்டா",
+          "1 ஜனவரி 2026 பெங்களூரு",
+          "24 ஜனவரி 2026 திருவனந்தபுரம்",
+          "26 ஜனவரி 2026 ஸ்ரீஹரிகோட்டா"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Padma Shri (Cricket) 2026 awardee:",
+        "options": [
+          "Rohit Sharma",
+          "Virat Kohli",
+          "Hardik Pandya",
+          "Jasprit Bumrah"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Republic Day 2026 edition:",
+        "options": [
+          "77th",
+          "75th",
+          "76th",
+          "78th"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Total Padma Bhushan in 2026 awards:",
+        "options": [
+          "13",
+          "10",
+          "17",
+          "19"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Wangchhu Hydro Electric Project is associated with which country?",
+        "options": [
+          "Bhutan",
+          "Nepal",
+          "India",
+          "Bangladesh"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "ESAF SFB Chairman:",
+        "options": [
+          "Karthikeyan Manickam",
+          "Praveen Kumar",
+          "Shatrujeet Singh Kapoor",
+          "Nagesh Kapoor"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "72nd National Volleyball Tournament 2026 venue:",
+        "options": [
+          "Varanasi",
+          "Goa",
+          "Uttar Pradesh",
+          "Karnataka"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "India Energy Week 2026 venue:",
+        "options": [
+          "Goa",
+          "Varanasi",
+          "Maharashtra",
+          "Gujarat"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Chief Guest of Republic Day 2026:",
+        "options": [
+          "EU leaders",
+          "French President",
+          "Japanese PM",
+          "UK PM"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "69th National School Games winners:",
+        "options": [
+          "Maharashtra",
+          "Tamil Nadu",
+          "Karnataka",
+          "Uttar Pradesh"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Nipah Virus host:",
+        "options": [
+          "Fruit Bats",
+          "Pigs",
+          "Mosquitoes",
+          "Rodents"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "National Siddha Day is observed on:",
+        "options": [
+          "6 January",
+          "9 January",
+          "24 January",
+          "25 January"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Braille Library initiative / state mentioned in January 2026 current affairs:",
+        "options": [
+          "Uttar Pradesh",
+          "Tamil Nadu",
+          "Goa",
+          "Assam"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Director General of BSF:",
+        "options": [
+          "Praveen Kumar",
+          "Shatrujeet Singh Kapoor",
+          "Nagesh Kapoor",
+          "Karthikeyan Manickam"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Padma Shri (Women Cricket Captain) 2026 awardee:",
+        "options": [
+          "Harmanpreet Kaur",
+          "Smriti Mandhana",
+          "Mithali Raj",
+          "Deepti Sharma"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Cited Sandalwood Leopard is associated with which state?",
+        "options": [
+          "Karnataka",
+          "Tamil Nadu",
+          "Kerala",
+          "Maharashtra"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "HSBC Private Bank CEO:",
+        "options": [
+          "Ida Liu",
+          "Nagesh Kapoor",
+          "Praveen Kumar",
+          "Karthikeyan Manickam"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Director General of ITBP:",
+        "options": [
+          "Shatrujeet Singh Kapoor",
+          "Praveen Kumar",
+          "Nagesh Kapoor",
+          "Karthikeyan Manickam"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Pravasi Bharatiya Divas is observed on:",
+        "options": [
+          "January 9",
+          "January 6",
+          "January 24",
+          "January 25"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Bal Vivah Mukt Bharat Target year:",
+        "options": [
+          "2030",
+          "2027",
+          "2028",
+          "2035"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Aasha 1 Mobile unit for Cancer detection is in which state?",
+        "options": [
+          "Gujarat",
+          "Maharashtra",
+          "Assam",
+          "Tamil Nadu"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Sanskar Shala education programme is launched by which state?",
+        "options": [
+          "Assam",
+          "Uttar Pradesh",
+          "Karnataka",
+          "Goa"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Ban Social Media under 15 years is associated with which country?",
+        "options": [
+          "France",
+          "India",
+          "China",
+          "USA"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Karnataka's longest serving CM:",
+        "options": [
+          "Siddaramaiah",
+          "B. S. Yediyurappa",
+          "Basavaraj Bommai",
+          "D. Devaraj Urs"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Zero Forex Diamond Reserve Credit Card is offered by:",
+        "options": [
+          "IDFC First Bank",
+          "HDFC Bank",
+          "ICICI Bank",
+          "SBI"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Vice Chief of Air Staff of Indian Air Force:",
+        "options": [
+          "Nagesh Kapoor",
+          "Praveen Kumar",
+          "Shatrujeet Singh Kapoor",
+          "Ida Liu"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Total Padma Awards in 2026:",
+        "options": [
+          "131",
+          "139",
+          "110",
+          "106"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Fully Solar Powered ATM Van is launched by:",
+        "options": [
+          "Tripura State Cooperative",
+          "Tamil Nadu State Cooperative",
+          "Kerala State Cooperative",
+          "Assam State Cooperative"
+        ],
+        "ans": 0
+      },
+      {
+        "q": "Thanthai Periyar Wildlife Sanctuary is located in:",
+        "options": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Kerala",
+          "Odisha"
+        ],
+        "ans": 0
+      }
+    ],
+    "February 2026": [],
+    "March 2026": [],
+    "April 2026": [],
+    "May 2026": [],
+    "June 2026": [],
+    "July 2026": [],
+    "August 2026": [],
+    "September 2026": [],
+    "October 2026": [],
+    "November 2026": [],
+    "December 2026": []
+  },
+  "tamil": {
+    "January 2026": [],
+    "February 2026": [],
+    "March 2026": [],
+    "April 2026": [],
+    "May 2026": [],
+    "June 2026": [],
+    "July 2026": [],
+    "August 2026": [],
+    "September 2026": [],
+    "October 2026": [],
+    "November 2026": [],
+    "December 2026": []
+  },
+  "general_awareness": {
+    "January 2026": [],
+    "February 2026": [],
+    "March 2026": [],
+    "April 2026": [],
+    "May 2026": [],
+    "June 2026": [],
+    "July 2026": [],
+    "August 2026": [],
+    "September 2026": [],
+    "October 2026": [],
+    "November 2026": [],
+    "December 2026": []
+  }
+};
+
+    /* VERSION-INDEPENDENT PERSISTENT KEYS SO EVERY NEW UPDATE KEEPS SAVED UPI, ID & PASSWORD */
+    const STORAGE_DATA_KEY = "ca_2026_subjects_data_persistent";
+    const STORAGE_VIEWS_KEY = "ca_2026_student_views_persistent";
+    const STORAGE_SETTINGS_KEY = "ca_2026_settings_persistent";
+    const STORAGE_PAID_STUDENTS_KEY = "ca_2026_paid_students_persistent";
+    const STORAGE_AUTH_KEY = "ca_2026_active_user_persistent";
+    const STORAGE_USERS_DB_KEY = "ca_2026_custom_users_persistent";
+    const STORAGE_LAST_CREDS_KEY = "ca_2026_last_creds_persistent";
+
+    const LEGACY_PREFIXES = ["v13", "v12", "v11", "v10", "v9", "v8", "v7", "v6", "v5", "v4", "v3", "v2"];
+
+    function migrateLegacyStorageIfNeeded() {
+      if (!localStorage.getItem(STORAGE_SETTINGS_KEY)) {
+        for (const ver of LEGACY_PREFIXES) {
+          const oldS = localStorage.getItem(`ca_2026_settings_${ver}`);
+          if (oldS) {
+            localStorage.setItem(STORAGE_SETTINGS_KEY, oldS);
+            break;
+          }
+        }
+      }
+      if (!localStorage.getItem(STORAGE_USERS_DB_KEY)) {
+        for (const ver of LEGACY_PREFIXES) {
+          const oldU = localStorage.getItem(`ca_2026_custom_users_${ver}`);
+          if (oldU) {
+            localStorage.setItem(STORAGE_USERS_DB_KEY, oldU);
+            break;
+          }
+        }
+      }
+      if (!localStorage.getItem(STORAGE_LAST_CREDS_KEY)) {
+        for (const ver of LEGACY_PREFIXES) {
+          const oldL = localStorage.getItem(`ca_2026_last_creds_${ver}`);
+          if (oldL) {
+            localStorage.setItem(STORAGE_LAST_CREDS_KEY, oldL);
+            break;
+          }
+        }
+      }
+      if (!localStorage.getItem(STORAGE_VIEWS_KEY)) {
+        for (const ver of LEGACY_PREFIXES) {
+          const oldV = localStorage.getItem(`ca_2026_student_views_${ver}`);
+          if (oldV) {
+            localStorage.setItem(STORAGE_VIEWS_KEY, oldV);
+            break;
+          }
+        }
+      }
+      if (!localStorage.getItem(STORAGE_PAID_STUDENTS_KEY)) {
+        for (const ver of LEGACY_PREFIXES) {
+          const oldP = localStorage.getItem(`ca_2026_paid_students_${ver}`);
+          if (oldP) {
+            localStorage.setItem(STORAGE_PAID_STUDENTS_KEY, oldP);
+            break;
+          }
+        }
+      }
+      if (!localStorage.getItem(STORAGE_DATA_KEY)) {
+        for (const ver of LEGACY_PREFIXES) {
+          const oldD = localStorage.getItem(`ca_2026_subjects_data_${ver}`);
+          if (oldD) {
+            localStorage.setItem(STORAGE_DATA_KEY, oldD);
+            break;
+          }
+        }
+      }
+    }
+
+    migrateLegacyStorageIfNeeded();
+
+    const optLetters = ["அ", "ஆ", "இ", "ஈ"];
+    const subjectLabels = {
+      current_affairs: "📰 Current Affairs",
+      tamil: "📚 Tamil",
+      general_awareness: "🌍 General Awareness"
+    };
+
+    function normalizeText(str) {
+      return String(str || "").toLowerCase().replace(/[^a-z0-9\u0B80-\u0BFF]+/g, " ").trim();
+    }
+
+    function loadSubjectsData() {
+      const raw = localStorage.getItem(STORAGE_DATA_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(INITIAL_SUBJECTS_DATA));
+        return JSON.parse(JSON.stringify(INITIAL_SUBJECTS_DATA));
+      }
+      try {
+        const d = JSON.parse(raw);
+        return {
+          current_affairs: d.current_affairs || JSON.parse(JSON.stringify(INITIAL_SUBJECTS_DATA.current_affairs)),
+          tamil: d.tamil || JSON.parse(JSON.stringify(INITIAL_SUBJECTS_DATA.tamil)),
+          general_awareness: d.general_awareness || JSON.parse(JSON.stringify(INITIAL_SUBJECTS_DATA.general_awareness))
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(INITIAL_SUBJECTS_DATA));
+      }
+    }
+
+    function loadSettings() {
+      const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+      if (!raw) return { charge: 10, upiId: "", liveUrl: "" };
+      try {
+        const s = JSON.parse(raw);
+        let c = Number(s.charge || 10);
+        if (isNaN(c) || c < 10) c = 10;
+        if (c > 50) c = 50;
+        return { charge: c, upiId: s.upiId || "", liveUrl: s.liveUrl || "" };
+      } catch (e) {
+        return { charge: 10, upiId: "", liveUrl: "" };
+      }
+    }
+
+    function loadUsersDb() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_USERS_DB_KEY) || "[]"); } catch (e) { return []; }
+    }
+
+    function loadPaidStudents() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_PAID_STUDENTS_KEY) || "{}"); } catch (e) { return {}; }
+    }
+
+    function loadLastCreds() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_LAST_CREDS_KEY) || "null"); } catch (e) { return null; }
+    }
+
+    let subjectsData = loadSubjectsData();
+    let settings = loadSettings();
+    let usersDb = loadUsersDb();
+    let paidStudents = loadPaidStudents();
+    let lastCreds = loadLastCreds();
+    let studentViews = Number(localStorage.getItem(STORAGE_VIEWS_KEY) || "0");
+    let activeUser = null;
+    try { activeUser = JSON.parse(localStorage.getItem(STORAGE_AUTH_KEY) || "null"); } catch (e) { activeUser = null; }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let selectedAuthRole = "student";
+    let selectedPanelRole = "student";
+    let authMode = "create";
+    let currentSubject = subjectLabels[urlParams.get("subject")] ? urlParams.get("subject") : "current_affairs";
+    let currentMonth = (subjectsData[currentSubject] && subjectsData[currentSubject][urlParams.get("month")])
+      ? urlParams.get("month")
+      : "January 2026";
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function getShareUrl() {
+      const rawHref = window.location.href || "";
+      const base = rawHref.split("?")[0];
+      if (base && !base.startsWith("file:")) {
+        return `${base}?subject=${encodeURIComponent(currentSubject)}&month=${encodeURIComponent(currentMonth)}`;
+      }
+      if (settings.liveUrl && settings.liveUrl.startsWith("http")) {
+        const cleanBase = settings.liveUrl.split("?")[0];
+        return `${cleanBase}?subject=${encodeURIComponent(currentSubject)}&month=${encodeURIComponent(currentMonth)}`;
+      }
+      return `https://2026currentaffairsquiz.github.io/quiz/?subject=${encodeURIComponent(currentSubject)}&month=${encodeURIComponent(currentMonth)}`;
+    }
+
+    function updateSharePreview() {
+      const el = document.getElementById("shareLinkPreview");
+      const inp = document.getElementById("customLiveUrlInput");
+      if (inp && settings.liveUrl) inp.value = settings.liveUrl;
+      if (!el) return;
+      const url = getShareUrl();
+      const isLocalFile = (window.location.href || "").startsWith("file:");
+      el.textContent = (isLocalFile && !settings.liveUrl)
+        ? `${url}  (GitHub Pages / Cloudflare / Vercel-la upload panni varra live link)`
+        : url;
+    }
+
+    function saveCustomLiveUrl() {
+      const val = document.getElementById("customLiveUrlInput").value.trim();
+      const alertEl = document.getElementById("shareAlert");
+      if (val && !val.startsWith("http://") && !val.startsWith("https://")) {
+        alertEl.textContent = "Link https:// nu start aaganum.";
+        alertEl.className = "alert err";
+        return;
+      }
+      settings.liveUrl = val;
+      localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+      updateSharePreview();
+      alertEl.textContent = "Live share link permanently saved!";
+      alertEl.className = "alert ok";
+    }
+
+    async function shareCurrentPage() {
+      const url = getShareUrl();
+      const alertEl = document.getElementById("shareAlert");
+      if (navigator.share && url.startsWith("http")) {
+        try {
+          await navigator.share({
+            title: "2026 current affairs quiz.com",
+            text: `2026 current affairs quiz.com - ${subjectLabels[currentSubject]} (${currentMonth})`,
+            url: url
+          });
+          alertEl.textContent = "Link shared successfully!";
+          alertEl.className = "alert ok";
+          return;
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+        }
+      }
+      await copyShareLink();
+    }
+
+    async function copyShareLink() {
+      const url = getShareUrl();
+      const alertEl = document.getElementById("shareAlert");
+      try {
+        await navigator.clipboard.writeText(url);
+        alertEl.textContent = "Link copied! Share pannunga.";
+        alertEl.className = "alert ok";
+      } catch (e) {
+        const tmp = document.createElement("textarea");
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        alertEl.textContent = "Link copied! Share pannunga.";
+        alertEl.className = "alert ok";
+      }
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById("sidebarMenu");
+      const bd = document.getElementById("drawerBackdrop");
+      const open = !sb.classList.contains("open");
+      sb.classList.toggle("open", open);
+      bd.classList.toggle("open", open);
+    }
+
+    function closeSidebar() {
+      document.getElementById("sidebarMenu").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
+    function countSubjectQs(subjKey) {
+      const obj = subjectsData[subjKey] || {};
+      return Object.values(obj).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+    }
+
+    function getTotalAllSubjectsQs() {
+      return countSubjectQs("current_affairs") + countSubjectQs("tamil") + countSubjectQs("general_awareness");
+    }
+
+    function getTotalCollectedPay() {
+      return Object.values(paidStudents).reduce((sum, rec) => sum + Number((rec && rec.paidAmount) || 0), 0);
+    }
+
+    function renderSavedAccountsChips() {
+      const box = document.getElementById("savedAccountsChips");
+      if (!box) return;
+      if (!usersDb.length) {
+        box.innerHTML = `<span style="color:#94a3b8;">No saved accounts yet. Create one above!</span>`;
+        return;
+      }
+      box.innerHTML = "";
+      usersDb.forEach(u => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "btn-secondary";
+        chip.style.flex = "0 0 auto";
+        chip.style.padding = "5px 10px";
+        chip.style.fontSize = "11px";
+        chip.textContent = `${u.role === "admin" ? "👑 Admin:" : "👨‍🎓 Student:"} ${u.id}`;
+        chip.onclick = () => {
+          selectAuthRole(u.role);
+          switchAuthMode("login");
+          document.getElementById("authIdInput").value = u.id;
+          document.getElementById("authPassInput").value = u.password;
+        };
+        box.appendChild(chip);
+      });
+    }
+
+    function selectPanelRole(role) {
+      selectedPanelRole = role;
+      document.getElementById("panelRoleStudentBtn").classList.toggle("active", role === "student");
+      document.getElementById("panelRoleAdminBtn").classList.toggle("active", role === "admin");
+      document.getElementById("panelNewIdLabel").textContent = role === "admin" ? "New Admin ID:" : "New Student ID:";
+      document.getElementById("panelNewPassLabel").textContent = role === "admin" ? "New Admin Password:" : "New Student Password:";
+      const match = usersDb.find(u => u.role === role);
+      if (match) {
+        document.getElementById("setNewIdInput").value = match.id;
+        document.getElementById("setNewPassInput").value = match.password;
+      } else {
+        document.getElementById("setNewIdInput").value = "";
+        document.getElementById("setNewPassInput").value = "";
+      }
+    }
+
+    function updateSavedCredsPanel() {
+      const activeDisp = document.getElementById("activeIdDisplay");
+      const idDisp = document.getElementById("savedIdDisplay");
+      const passInp = document.getElementById("savedPassDisplayInput");
+
+      if (activeUser && activeUser.id) {
+        activeDisp.textContent = `${activeUser.role === "admin" ? "👑 Admin ID" : "👨‍🎓 Student ID"}: ${activeUser.id}`;
+        selectPanelRole(activeUser.role);
+      } else {
+        activeDisp.textContent = "-";
+      }
+
+      if (lastCreds && lastCreds.id && lastCreds.password) {
+        idDisp.textContent = `${lastCreds.role === "admin" ? "👑 Admin ID" : "👨‍🎓 Student ID"}: ${lastCreds.id}`;
+        passInp.value = lastCreds.password;
+      } else {
+        idDisp.textContent = "Not Saved";
+        passInp.value = "";
+      }
+    }
+
+    function saveUserRecord(role, id, password) {
+      const idx = usersDb.findIndex(u => u.id === id && u.role === role);
+      const record = { role, id, password };
+      if (idx >= 0) {
+        usersDb[idx] = record;
+      } else {
+        usersDb.push(record);
+      }
+      localStorage.setItem(STORAGE_USERS_DB_KEY, JSON.stringify(usersDb));
+      lastCreds = record;
+      localStorage.setItem(STORAGE_LAST_CREDS_KEY, JSON.stringify(lastCreds));
+      renderSavedAccountsChips();
+      updateSavedCredsPanel();
+    }
+
+    function createOrUpdateIdAndPassword() {
+      const role = selectedPanelRole;
+      const newId = document.getElementById("setNewIdInput").value.trim();
+      const newPass = document.getElementById("setNewPassInput").value.trim();
+      const alertEl = document.getElementById("setIdPassAlert");
+
+      if (!newId || newId.length < 3 || !newPass || newPass.length < 4) {
+        alertEl.textContent = "ID (min 3 chars) matrum Password (min 4 chars) rendume enter pannunga.";
+        alertEl.className = "alert err";
+        return;
+      }
+
+      saveUserRecord(role, newId, newPass);
+      activeUser = { role, id: newId };
+      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(activeUser));
+
+      const isAdmin = role === "admin";
+      document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin);
+      document.getElementById("navEditing").classList.toggle("hidden", !isAdmin);
+      document.getElementById("sideAdminGroupTitle").classList.toggle("hidden", !isAdmin);
+      document.getElementById("headerSub").textContent = isAdmin
+        ? `👑 Admin ID: ${newId} • Saved Permanently`
+        : `👨‍🎓 Student ID: ${newId} • Saved Permanently`;
+
+      alertEl.textContent = `${isAdmin ? "Admin ID" : "Student ID"} permanently save aagiyachu! ID: ${newId} | Password: ${newPass}`;
+      alertEl.className = "alert ok";
+    }
+
+    function clearSavedCreds() {
+      lastCreds = null;
+      usersDb = [];
+      localStorage.removeItem(STORAGE_LAST_CREDS_KEY);
+      localStorage.removeItem(STORAGE_USERS_DB_KEY);
+      document.getElementById("setNewIdInput").value = "";
+      document.getElementById("setNewPassInput").value = "";
+      renderSavedAccountsChips();
+      updateSavedCredsPanel();
+    }
+
+    function updateSidebarPillsAndBadges() {
+      const totalPay = getTotalCollectedPay();
+      const paidCount = Object.keys(paidStudents).length;
+      document.getElementById("pillCA").textContent = String(countSubjectQs("current_affairs"));
+      document.getElementById("pillTamil").textContent = String(countSubjectQs("tamil"));
+      document.getElementById("pillGA").textContent = String(countSubjectQs("general_awareness"));
+      document.getElementById("pillPayAmt").textContent = `₹${totalPay}`;
+      document.getElementById("pillViews").textContent = String(studentViews);
+
+      document.getElementById("viewsBadge").textContent = `👁️ Total Views/Members: ${studentViews}`;
+      document.getElementById("subjectBadge").textContent = subjectLabels[currentSubject] || "Current Affairs";
+      document.getElementById("scoreBadge").textContent = `Score: ${score}`;
+
+      const topUpi = document.getElementById("upiTopBadge");
+      topUpi.textContent = settings.upiId ? `💳 UPI: ${settings.upiId}` : "💳 UPI: Not Saved";
+
+      document.getElementById("panelUpiValue").textContent = settings.upiId || "Innum UPI ID save pannala";
+      document.getElementById("totalPayCollectedText").textContent = `₹${totalPay}`;
+      document.getElementById("chargeRateText").textContent = `₹${settings.charge}`;
+      document.getElementById("panelViewsCountText").textContent = String(studentViews);
+      document.getElementById("panelPaidMembersText").textContent = String(paidCount);
+      updateSharePreview();
+    }
+
+    function hideAllPanels() {
+      ["appScreen", "panelIdPassword", "panelUpiId", "panelTotalPay", "panelViewsMembers", "panelShare", "panelEditing"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      ["navIdPassword", "navUpiId", "navTotalPay", "navViewsMembers", "navShare", "navEditing"].forEach(id => {
+        document.getElementById(id).classList.remove("active");
+      });
+    }
+
+    function backToMainApp() {
+      hideAllPanels();
+      document.getElementById("appScreen").classList.remove("hidden");
+      syncSubjectNavActive();
+      refreshStatusAndPaywall();
+      renderQuiz();
+      renderQuestionsList();
+    }
+
+    function syncSubjectNavActive() {
+      document.getElementById("navSubjectCurrentAffairs").classList.toggle("active", currentSubject === "current_affairs");
+      document.getElementById("navSubjectTamil").classList.toggle("active", currentSubject === "tamil");
+      document.getElementById("navSubjectGA").classList.toggle("active", currentSubject === "general_awareness");
+    }
+
+    function selectSubject(subjKey) {
+      if (!activeUser) return;
+      currentSubject = subjKey;
+      currentIndex = 0;
+      closeSidebar();
+      backToMainApp();
+    }
+
+    function openSidePanel(panelKey) {
+      if (!activeUser) return;
+      const isAdmin = activeUser.role === "admin";
+      if (panelKey === "editing" && !isAdmin) return;
+
+      closeSidebar();
+      hideAllPanels();
+      syncSubjectNavActive();
+
+      if (panelKey === "id_password") {
+        document.getElementById("panelIdPassword").classList.remove("hidden");
+        document.getElementById("navIdPassword").classList.add("active");
+        document.getElementById("setIdPassAlert").className = "alert";
+        updateSavedCredsPanel();
+      } else if (panelKey === "upi_id") {
+        document.getElementById("panelUpiId").classList.remove("hidden");
+        document.getElementById("navUpiId").classList.add("active");
+        document.getElementById("adminUpiEditBox").classList.toggle("hidden", !isAdmin);
+        if (isAdmin) document.getElementById("adminUpiInput").value = settings.upiId || "";
+      } else if (panelKey === "total_pay") {
+        document.getElementById("panelTotalPay").classList.remove("hidden");
+        document.getElementById("navTotalPay").classList.add("active");
+        document.getElementById("adminChargeEditBox").classList.toggle("hidden", !isAdmin);
+        if (isAdmin) document.getElementById("chargeAmountInput").value = settings.charge;
+      } else if (panelKey === "views_members") {
+        document.getElementById("panelViewsMembers").classList.remove("hidden");
+        document.getElementById("navViewsMembers").classList.add("active");
+      } else if (panelKey === "share") {
+        document.getElementById("panelShare").classList.remove("hidden");
+        document.getElementById("navShare").classList.add("active");
+        document.getElementById("shareAlert").className = "alert";
+        updateSharePreview();
+      } else if (panelKey === "editing") {
+        document.getElementById("panelEditing").classList.remove("hidden");
+        document.getElementById("navEditing").classList.add("active");
+        document.getElementById("editSubjectSelect").value = currentSubject;
+        document.getElementById("addSubjectSelect").value = currentSubject;
+        syncEditSelectors();
+        syncAddMonthDropdown();
+      }
+      updateSidebarPillsAndBadges();
+    }
+
+    function selectAuthRole(role) {
+      selectedAuthRole = role;
+      document.getElementById("roleStudentBtn").classList.toggle("active", role === "student");
+      document.getElementById("roleAdminBtn").classList.toggle("active", role === "admin");
+      document.getElementById("loginAlert").className = "alert";
+      refreshAuthLabels();
+
+      const savedForRole = usersDb.find(u => u.role === role);
+      if (savedForRole) {
+        switchAuthMode("login");
+        document.getElementById("authIdInput").value = savedForRole.id;
+        document.getElementById("authPassInput").value = savedForRole.password;
+      } else {
+        switchAuthMode("create");
+        document.getElementById("authIdInput").value = "";
+        document.getElementById("authPassInput").value = "";
+      }
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("modeCreateBtn").classList.toggle("active", mode === "create");
+      document.getElementById("modeLoginBtn").classList.toggle("active", mode === "login");
+      document.getElementById("loginAlert").className = "alert";
+      refreshAuthLabels();
+    }
+
+    function refreshAuthLabels() {
+      const isAdmin = selectedAuthRole === "admin";
+      if (authMode === "create") {
+        document.getElementById("authIdLabel").textContent = isAdmin
+          ? "Create / Set Admin ID:"
+          : "Create / Set Student ID:";
+        document.getElementById("authPassLabel").textContent = isAdmin
+          ? "Create / Set Admin Password:"
+          : "Create / Set Student Password:";
+        document.getElementById("authSubmitBtn").textContent = isAdmin
+          ? "✅ Create / Set Admin ID & Open Quiz"
+          : "✅ Create / Set Student ID & Open Quiz";
+      } else {
+        document.getElementById("authIdLabel").textContent = isAdmin
+          ? "Enter Admin ID:"
+          : "Enter Student ID:";
+        document.getElementById("authPassLabel").textContent = isAdmin
+          ? "Enter Admin Password:"
+          : "Enter Student Password:";
+        document.getElementById("authSubmitBtn").textContent = isAdmin
+          ? "🔓 Login Admin ID & Open Quiz"
+          : "🔓 Login Student ID & Open Quiz";
+      }
+    }
+
+    function toggleCustomEye(inputId, btnId) {
+      const inp = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        inp.type = "password";
+        btn.textContent = "👁️";
+      }
+    }
+
+    function handleAuthSubmit() {
+      const role = selectedAuthRole;
+      const idVal = document.getElementById("authIdInput").value.trim();
+      const passVal = document.getElementById("authPassInput").value.trim();
+      const remember = document.getElementById("rememberCredsCheck").checked;
+      const alertEl = document.getElementById("loginAlert");
+
+      if (!idVal || idVal.length < 3 || !passVal || passVal.length < 4) {
+        alertEl.textContent = "ID (minimum 3 characters) matrum Password (minimum 4 characters) rendume enter pannunga.";
+        alertEl.className = "alert err";
+        return;
+      }
+
+      if (authMode === "create") {
+        if (remember) {
+          saveUserRecord(role, idVal, passVal);
+        } else {
+          lastCreds = { role, id: idVal, password: passVal };
+        }
+        if (role === "student") {
+          studentViews += 1;
+          localStorage.setItem(STORAGE_VIEWS_KEY, String(studentViews));
+        }
+        activeUser = { role, id: idVal };
+        localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(activeUser));
+        enterPortal();
+        return;
+      }
+
+      const found = usersDb.find(u => u.id === idVal && u.role === role);
+      if (found && found.password === passVal) {
+        if (remember) {
+          lastCreds = found;
+          localStorage.setItem(STORAGE_LAST_CREDS_KEY, JSON.stringify(lastCreds));
+        }
+        if (role === "student") {
+          studentViews += 1;
+          localStorage.setItem(STORAGE_VIEWS_KEY, String(studentViews));
+        }
+        activeUser = { role, id: idVal };
+        localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(activeUser));
+        enterPortal();
+      } else {
+        alertEl.textContent = `${role === "admin" ? "Admin ID" : "Student ID"} allathu Password match aagala! 'Create / Set New' click panni set pannunga.`;
+        alertEl.className = "alert err";
+      }
+    }
+
+    function logOff() {
+      activeUser = null;
+      localStorage.removeItem(STORAGE_AUTH_KEY);
+      closeSidebar();
+      hideAllPanels();
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("menuToggleBtn").classList.add("hidden");
+      document.getElementById("logOffBtn").classList.add("hidden");
+      document.getElementById("authPassInput").type = "password";
+      document.getElementById("eyeAuthBtn").textContent = "👁️";
+      renderSavedAccountsChips();
+      if (lastCreds && lastCreds.id && lastCreds.password) {
+        selectAuthRole(lastCreds.role);
+        switchAuthMode("login");
+        document.getElementById("authIdInput").value = lastCreds.id;
+        document.getElementById("authPassInput").value = lastCreds.password;
+      }
+    }
+
+    function enterPortal() {
+      const isAdmin = activeUser && activeUser.role === "admin";
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("menuToggleBtn").classList.remove("hidden");
+      document.getElementById("logOffBtn").classList.remove("hidden");
+      document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin);
+      document.getElementById("navEditing").classList.toggle("hidden", !isAdmin);
+      document.getElementById("sideAdminGroupTitle").classList.toggle("hidden", !isAdmin);
+
+      document.getElementById("headerSub").textContent = isAdmin
+        ? `👑 Admin ID: ${activeUser.id} • Saved Permanently`
+        : `👨‍🎓 Student ID: ${activeUser.id} • Saved Permanently`;
+
+      updateSidebarPillsAndBadges();
+      populateMonths();
+      backToMainApp();
+    }
+
+    function saveUpiOnly() {
+      if (!activeUser || activeUser.role !== "admin") return;
+      const uVal = document.getElementById("adminUpiInput").value.trim();
+      const alertEl = document.getElementById("upiAlert");
+      settings.upiId = uVal;
+      localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+      updateSidebarPillsAndBadges();
+      alertEl.textContent = `Permanently Saved UPI ID: ${uVal || "Cleared"}`;
+      alertEl.className = "alert ok";
+    }
+
+    function saveChargeOnly() {
+      if (!activeUser || activeUser.role !== "admin") return;
+      const cVal = Number(document.getElementById("chargeAmountInput").value);
+      const alertEl = document.getElementById("chargeAlert");
+      if (isNaN(cVal) || cVal < 10 || cVal > 50) {
+        alertEl.textContent = "Charge ₹10-la irunthu ₹50 kulla mattum thaan irukkanum (Minimum ₹10).";
+        alertEl.className = "alert err";
+        return;
+      }
+      settings.charge = cVal;
+      localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+      updateSidebarPillsAndBadges();
+      alertEl.textContent = `Permanently Saved One-Time Charge: ₹${cVal}`;
+      alertEl.className = "alert ok";
+    }
+
+    function refreshStatusAndPaywall() {
+      updateSidebarPillsAndBadges();
+      const totalQ = getTotalAllSubjectsQs();
+      const isAdmin = activeUser && activeUser.role === "admin";
+      const studentIdKey = activeUser ? activeUser.id : "";
+      const isPaid = Boolean(paidStudents[studentIdKey]);
+      const needsPayment = !isAdmin && totalQ > 1000 && !isPaid;
+
+      document.getElementById("paywallCard").classList.toggle("hidden", !needsPayment);
+      document.getElementById("unlockedContentArea").classList.toggle("hidden", needsPayment);
+
+      if (needsPayment) {
+        document.getElementById("paywallAmountText").textContent = `₹${settings.charge}`;
+        document.getElementById("paywallUpiText").textContent = settings.upiId || "Admin UPI ID (Ask Admin)";
+      }
+    }
+
+    function unlockStudentAccess() {
+      if (!activeUser || activeUser.role !== "student") return;
+      const utr = document.getElementById("utrInput").value.trim();
+      const alertEl = document.getElementById("payAlert");
+      if (utr.length < 6) {
+        alertEl.textContent = "Valid UPI Transaction / UTR Ref number enter pannunga.";
+        alertEl.className = "alert err";
+        return;
+      }
+      paidStudents[activeUser.id] = { utr: utr, paidAmount: settings.charge };
+      localStorage.setItem(STORAGE_PAID_STUDENTS_KEY, JSON.stringify(paidStudents));
+      refreshStatusAndPaywall();
+      renderQuiz();
+      renderQuestionsList();
+    }
+
+    function populateMonths() {
+      const mSel = document.getElementById("monthSelect");
+      const subjObj = subjectsData[currentSubject] || {};
+      mSel.innerHTML = "";
+      Object.keys(subjObj).forEach(m => {
+        const cnt = (subjObj[m] || []).length;
+        const o1 = document.createElement("option");
+        o1.value = m;
+        o1.textContent = `${m} (${cnt} Qs)`;
+        if (m === currentMonth) o1.selected = true;
+        mSel.appendChild(o1);
+      });
+    }
+
+    function onMonthChange() {
+      currentMonth = document.getElementById("monthSelect").value;
+      currentIndex = 0;
+      updateSharePreview();
+      renderQuiz();
+      renderQuestionsList();
+    }
+
+    function renderQuiz() {
+      answered = false;
+      const subjObj = subjectsData[currentSubject] || {};
+      const list = subjObj[currentMonth] || [];
+      if (!list.length) {
+        document.getElementById("qProgress").textContent = "Question 0 / 0";
+        document.getElementById("quizQuestionText").textContent = `${subjectLabels[currentSubject]} • ${currentMonth}-la innum questions illai.`;
+        document.getElementById("quizOptionsBox").innerHTML = "";
+        return;
+      }
+      if (currentIndex >= list.length) currentIndex = 0;
+      const item = list[currentIndex];
+      document.getElementById("qProgress").textContent = `Question ${currentIndex + 1} / ${list.length} (${currentMonth})`;
+      document.getElementById("quizQuestionText").textContent = item.q;
+      updateHighMarkDisplay();
+
+      const box = document.getElementById("quizOptionsBox");
+      box.innerHTML = "";
+      item.options.forEach((op, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-key">${optLetters[idx]}</span><span>${op}</span>`;
+        btn.onclick = () => selectOption(idx, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    
+    const STORAGE_HIGH_MARKS_KEY = "ca_quiz_2026_high_marks_v1";
+    let highMarksMap = JSON.parse(localStorage.getItem(STORAGE_HIGH_MARKS_KEY) || "{}");
+    let currentStudyMode = "quiz";
+
+    function getHighMarkKey(subj = currentSubject, month = currentMonth) {
+      return `${subj}__${month}`;
+    }
+
+    function getHighMark(subj = currentSubject, month = currentMonth) {
+      return Number(highMarksMap[getHighMarkKey(subj, month)] || 0);
+    }
+
+    function updateHighMarkDisplay() {
+      const list = (subjectsData[currentSubject] && subjectsData[currentSubject][currentMonth]) || [];
+      const prevBest = getHighMark();
+      if (score > prevBest) {
+        highMarksMap[getHighMarkKey()] = score;
+        localStorage.setItem(STORAGE_HIGH_MARKS_KEY, JSON.stringify(highMarksMap));
+      }
+      const best = getHighMark();
+      const topVal = document.getElementById("topHighMarkVal");
+      const bannerHigh = document.getElementById("bannerHighMark");
+      const bannerCurr = document.getElementById("bannerCurrScore");
+      const detailEl = document.getElementById("monthHighMarkDetail");
+      if (topVal) topVal.textContent = `${best}/${list.length}`;
+      if (bannerHigh) bannerHigh.textContent = `${best} / ${list.length}`;
+      if (bannerCurr) bannerCurr.textContent = `${score} / ${list.length}`;
+      if (detailEl) detailEl.textContent = `${best} / ${list.length}`;
+
+      const summaryBox = document.getElementById("allMonthsHighMarksList");
+      if (summaryBox) {
+        const months = Object.keys(subjectsData[currentSubject] || {});
+        summaryBox.innerHTML = months.map(m => {
+          const total = (subjectsData[currentSubject][m] || []).length;
+          const hm = getHighMark(currentSubject, m);
+          return `<div style="display:flex;justify-content:space-between;border-bottom:1px solid #1e293b;padding:4px 0;">
+            <span>📅 ${m}</span>
+            <strong style="color:#fde047;">🏆 ${hm} / ${total}</strong>
+          </div>`;
+        }).join("");
+      }
+    }
+
+    function switchStudyMode(mode) {
+      currentStudyMode = mode;
+      document.getElementById("tabPlayQuizBtn").classList.toggle("active", mode === "quiz");
+      document.getElementById("tabViewAnsBtn").classList.toggle("active", mode === "answers");
+      document.getElementById("tabHighMarksBtn").classList.toggle("active", mode === "highmarks");
+
+      document.getElementById("quizPlayCard").classList.toggle("hidden", mode !== "quiz");
+      document.getElementById("viewAnswersCard").classList.toggle("hidden", mode !== "answers");
+      document.getElementById("highMarksCard").classList.toggle("hidden", mode !== "highmarks");
+
+      updateHighMarkDisplay();
+      if (mode === "answers") renderQuestionsList();
+      if (mode === "quiz") renderQuiz();
+    }
+
+    function resetCurrentHighMark() {
+      score = 0;
+      highMarksMap[getHighMarkKey()] = 0;
+      localStorage.setItem(STORAGE_HIGH_MARKS_KEY, JSON.stringify(highMarksMap));
+      updateSidebarPillsAndBadges();
+      updateHighMarkDisplay();
+    }
+
+    function selectOption(idx, btn) {
+      if (answered) return;
+      answered = true;
+      const item = subjectsData[currentSubject][currentMonth][currentIndex];
+      const allBtns = document.querySelectorAll(".opt-btn");
+      if (idx === item.ans) {
+        btn.classList.add("correct");
+        score++;
+        updateSidebarPillsAndBadges();
+        updateHighMarkDisplay();
+      } else {
+        btn.classList.add("wrong");
+        if (allBtns[item.ans]) allBtns[item.ans].classList.add("correct");
+      }
+    }
+
+    function nextQuestion() {
+      const list = (subjectsData[currentSubject] && subjectsData[currentSubject][currentMonth]) || [];
+      if (!list.length) return;
+      currentIndex = (currentIndex + 1) % list.length;
+      renderQuiz();
+    }
+
+    function prevQuestion() {
+      const list = (subjectsData[currentSubject] && subjectsData[currentSubject][currentMonth]) || [];
+      if (!list.length) return;
+      currentIndex = (currentIndex - 1 + list.length) % list.length;
+      renderQuiz();
+    }
+
+    function renderQuestionsList() {
+      const list = (subjectsData[currentSubject] && subjectsData[currentSubject][currentMonth]) || [];
+      document.getElementById("listTitle").textContent = `📋 ${subjectLabels[currentSubject]} • ${currentMonth} (${list.length} Questions)`;
+      const box = document.getElementById("questionsListBox");
+      box.innerHTML = "";
+
+      if (!list.length) {
+        box.innerHTML = `<p style="font-size:13px;color:#94a3b8;">Intha month-la questions illai.</p>`;
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "q-row";
+        row.innerHTML = `<div class="q-row-text"><strong>${idx + 1}.</strong> ${item.q}<span class="ans-text">Answer: (${optLetters[item.ans]}) ${item.options[item.ans]}</span></div>`;
+        box.appendChild(row);
+      });
+    }
+
+    function syncEditSelectors() {
+      const eSubj = document.getElementById("editSubjectSelect").value;
+      const eMonth = document.getElementById("editMonthSelect");
+      const prevM = eMonth.value || currentMonth;
+      eMonth.innerHTML = "";
+      Object.keys(subjectsData[eSubj] || {}).forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        if (m === prevM) opt.selected = true;
+        eMonth.appendChild(opt);
+      });
+      refreshEditQuestionDropdown();
+    }
+
+    function refreshEditQuestionDropdown() {
+      const eSubj = document.getElementById("editSubjectSelect").value;
+      const eMonth = document.getElementById("editMonthSelect").value;
+      const qSel = document.getElementById("editQuestionSelect");
+      const list = (subjectsData[eSubj] && subjectsData[eSubj][eMonth]) || [];
+      qSel.innerHTML = "";
+      if (!list.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "No questions in this month";
+        qSel.appendChild(opt);
+        return;
+      }
+      list.forEach((it, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `Q${idx + 1}: ${it.q.slice(0, 55)}`;
+        qSel.appendChild(opt);
+      });
+    }
+
+    function loadQuestionIntoEditor() {
+      const eSubj = document.getElementById("editSubjectSelect").value;
+      const eMonth = document.getElementById("editMonthSelect").value;
+      const qIdxVal = document.getElementById("editQuestionSelect").value;
+      const alertEl = document.getElementById("editAlert");
+      if (qIdxVal === "") {
+        alertEl.textContent = "Edit panna question illai.";
+        alertEl.className = "alert err";
+        return;
+      }
+      const item = subjectsData[eSubj][eMonth][Number(qIdxVal)];
+      document.getElementById("editQText").value = item.q;
+      document.getElementById("editOpt0").value = item.options[0] || "";
+      document.getElementById("editOpt1").value = item.options[1] || "";
+      document.getElementById("editOpt2").value = item.options[2] || "";
+      document.getElementById("editOpt3").value = item.options[3] || "";
+      document.getElementById("editAnsSelect").value = String(item.ans);
+      alertEl.className = "alert";
+    }
+
+    function saveEditedQuestion() {
+      if (!activeUser || activeUser.role !== "admin") return;
+      const eSubj = document.getElementById("editSubjectSelect").value;
+      const eMonth = document.getElementById("editMonthSelect").value;
+      const qIdxVal = document.getElementById("editQuestionSelect").value;
+      const alertEl = document.getElementById("editAlert");
+
+      if (qIdxVal === "") {
+        alertEl.textContent = "Mudhala oru question select panni Load pannunga.";
+        alertEl.className = "alert err";
+        return;
+      }
+      const idx = Number(qIdxVal);
+      const qVal = document.getElementById("editQText").value.trim();
+      const opts = [
+        document.getElementById("editOpt0").value.trim(),
+        document.getElementById("editOpt1").value.trim(),
+        document.getElementById("editOpt2").value.trim(),
+        document.getElementById("editOpt3").value.trim()
+      ];
+      const ansVal = Number(document.getElementById("editAnsSelect").value);
+
+      if (!qVal || opts.some(o => !o)) {
+        alertEl.textContent = "Question matrum 4 options kandippa irukkanum.";
+        alertEl.className = "alert err";
+        return;
+      }
+
+      const norm = normalizeText(qVal);
+      if (subjectsData[eSubj][eMonth].some((it, i) => i !== idx && normalizeText(it.q) === norm)) {
+        alertEl.textContent = "Duplicate question in this month!";
+        alertEl.className = "alert err";
+        return;
+      }
+
+      subjectsData[eSubj][eMonth][idx] = { q: qVal, options: opts, ans: ansVal };
+      localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(subjectsData));
+      refreshEditQuestionDropdown();
+      updateSidebarPillsAndBadges();
+      alertEl.textContent = `Updated Q#${idx + 1} in ${subjectLabels[eSubj]} (${eMonth})!`;
+      alertEl.className = "alert ok";
+    }
+
+    function syncAddMonthDropdown() {
+      const aSubj = document.getElementById("addSubjectSelect").value;
+      const aMonth = document.getElementById("addMonthSelect");
+      const prevM = aMonth.value || currentMonth;
+      aMonth.innerHTML = "";
+      Object.keys(subjectsData[aSubj] || {}).forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        if (m === prevM) opt.selected = true;
+        aMonth.appendChild(opt);
+      });
+    }
+
+    function addUniqueQuestion() {
+      if (!activeUser || activeUser.role !== "admin") return;
+      const aSubj = document.getElementById("addSubjectSelect").value;
+      const mVal = document.getElementById("addMonthSelect").value;
+      const qVal = document.getElementById("addQText").value.trim();
+      const opts = [
+        document.getElementById("addOpt0").value.trim(),
+        document.getElementById("addOpt1").value.trim(),
+        document.getElementById("addOpt2").value.trim(),
+        document.getElementById("addOpt3").value.trim()
+      ];
+      const ansVal = Number(document.getElementById("addAnsSelect").value);
+      const alertEl = document.getElementById("addAlert");
+
+      if (!qVal || opts.some(o => !o)) {
+        alertEl.textContent = "Question matrum 4 options kandippa type pannunga.";
+        alertEl.className = "alert err";
+        return;
+      }
+
+      if (!subjectsData[aSubj][mVal]) subjectsData[aSubj][mVal] = [];
+      const norm = normalizeText(qVal);
+      if (subjectsData[aSubj][mVal].some(it => normalizeText(it.q) === norm)) {
+        alertEl.textContent = `Duplicate! Intha question ${subjectLabels[aSubj]} - ${mVal}-la already irukku.`;
+        alertEl.className = "alert err";
+        return;
+      }
+
+      subjectsData[aSubj][mVal].push({ q: qVal, options: opts, ans: ansVal });
+      localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(subjectsData));
+
+      document.getElementById("addQText").value = "";
+      ["addOpt0", "addOpt1", "addOpt2", "addOpt3"].forEach(id => document.getElementById(id).value = "");
+
+      currentSubject = aSubj;
+      currentMonth = mVal;
+      currentIndex = subjectsData[aSubj][mVal].length - 1;
+      populateMonths();
+      refreshStatusAndPaywall();
+      syncEditSelectors();
+      alertEl.textContent = `Saved in ${subjectLabels[aSubj]} (${mVal})!`;
+      alertEl.className = "alert ok";
+    }
+
+    renderSavedAccountsChips();
+    if (lastCreds && lastCreds.id && lastCreds.password) {
+      selectAuthRole(lastCreds.role);
+      switchAuthMode("login");
+      document.getElementById("authIdInput").value = lastCreds.id;
+      document.getElementById("authPassInput").value = lastCreds.password;
+    } else {
+      selectAuthRole("student");
+      switchAuthMode("create");
+    }
+    if (activeUser) {
+      enterPortal();
+    }
+  </script>
+</body>
+</html>
